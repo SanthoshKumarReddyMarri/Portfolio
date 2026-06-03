@@ -44,38 +44,84 @@
   font-size: 1.05rem;
 }
 
-/* Carousel */
-.tech-carousel {
+/* ===== Tech Grid (Glowing Cards) ===== */
+
+.tech-grid {
   text-align: center;
+  margin-top: -1rem;
 }
 
-.tech-carousel h3 {
-  margin-bottom: 1.5rem;
+.tech-grid h3 {
+  margin-bottom: 1rem;
   color: var(--accent-color);
 }
 
-.carousel-container {
-  overflow: hidden;
+.tech-grid {
   width: 100%;
+  display: block;
 }
 
-.carousel-track {
+.tech-grid-wrap {
+  width: 100%;
+  max-width: 900px;   /* ensures it becomes wide */
+  margin: 0 auto;     /* centers it */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1.2rem;
+}
+
+
+.tech-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  padding: 0.9rem 0.8rem;
   display: flex;
-  gap: 2rem;
-  animation: scroll 15s linear infinite;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  transition: transform 220ms ease, box-shadow 220ms ease, background 220ms ease;
+  position: relative;
+  overflow: hidden;
 }
 
-.carousel-track img {
-  height: 60px;
-  opacity: 0.9;
-  transition: transform 0.3s ease;
+.tech-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(600px 100px at 10% 20%, rgba(0,191,255,0.04), transparent 10%),
+              radial-gradient(400px 80px at 90% 80%, rgba(255,0,128,0.03), transparent 12%);
+  pointer-events: none;
 }
 
-.carousel-track img:hover {
+.tech-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(0,191,255,0.08),
+              0 4px 12px rgba(0,0,0,0.35);
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+}
+
+.tech-card img {
+  height: 48px;
+  width: auto;
+  filter: invert(1);
+  opacity: 0.92;
+  transition: transform 180ms ease;
+}
+
+.tech-card:hover img {
   transform: scale(1.1);
+  opacity: 1;
 }
 
-@keyframes scroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+.tech-name {
+  font-size: 0.95rem;
+  color: #e6eef8;
+  letter-spacing: .2px;
+}
+
+@media (max-width: 460px) {
+  .tech-card { padding: 0.7rem; }
+  .tech-card img { height: 42px; }
+  .tech-name { font-size: 0.9rem; }
 }
